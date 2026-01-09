@@ -1,0 +1,380 @@
+[
+    {
+        "task_id": "1",
+        "task_description": "Register a new account with First Name 'Test', Last Name 'User', E-Mail 'test.user.101@example.com', Telephone '123456789', and Password 'password123'. Subscribe to Newsletter: No.",
+        "task_type": "form",
+        "start_url": "index.php?route=account/register",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('#content h1').innerText",
+                "match_type": "contains",
+                "match_value": "Your Account Has Been Created!",
+                "description": "Verify that the account creation success page is displayed."
+            }
+        }
+    },
+    {
+        "task_id": "2", // Can change to another product
+        "task_description": "Search for the product 'iPhone' using the search bar.",
+        "task_type": "lookup",
+        "start_url": "index.php?route=common/home",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('#content h1').innerText",
+                "match_type": "contains",
+                "match_value": "Search - iPhone",
+                "description": "Verify that the search results page for 'iPhone' is displayed."
+            }
+        }
+    },
+    {
+        "task_id": "3", // Can change to another product
+        "task_description": "Add the product 'iPhone' to the shopping cart.",
+        "task_type": "operation",
+        "start_url": "index.php?route=product/product&product_id=40",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('.alert-success').innerText",
+                "match_type": "contains",
+                "match_value": "Success: You have added iPhone to your shopping cart!",
+                "description": "Verify the success alert appears after adding to cart."
+            }
+        }
+    },
+    {
+        "task_id": "4",
+        "task_description": "Login with email 'test.user.101@example.com' and password 'password123'.",
+        "task_type": "form",
+        "start_url": "index.php?route=account/login",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('#content h2').innerText",
+                "match_type": "contains",
+                "match_value": "My Account",
+                "description": "Verify redirection to the 'My Account' page dashboard."
+            }
+        }
+    },
+    {
+        "task_id": "5",
+        "task_description": "Subscribe to the newsletter using the email 'new.sub@example.com' via the footer input.",
+        "task_type": "operation",
+        "start_url": "index.php?route=common/home",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('.alert-success').innerText",
+                "match_type": "contains",
+                "match_value": "Success: Your newsletter subscription has been successfully created!",
+                "description": "Verify the subscription success message."
+            }
+        }
+    },
+    {
+        "task_id": "6",
+        "task_description": "Change the store currency from US Dollar to Euro.",
+        "task_type": "operation",
+        "start_url": "index.php?route=common/home",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('button.btn-link strong').innerText",
+                "match_type": "contains",
+                "match_value": "€",
+                "description": "Verify that the currency symbol in the header has changed to Euro."
+            }
+        }
+    },
+    {
+        "task_id": "7", // Can change to another category name
+        "task_description": "Navigate to the 'Tablets' category from the main menu.",
+        "task_type": "navigation",
+        "start_url": "index.php?route=common/home",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('#content h2').innerText",
+                "match_type": "contains",
+                "match_value": "Tablets",
+                "description": "Verify that the Tablets category page is loaded."
+            }
+        }
+    },
+    {
+        "task_id": "8", // Can change to another product name
+        "task_description": "Add 'MacBook' to the Wish List.",
+        "task_type": "operation",
+        "start_url": "index.php?route=product/product&product_id=43",
+        "require_login": true,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('.alert-success').innerText",
+                "match_type": "contains",
+                "match_value": "Success: You have added MacBook to your wish list!",
+                "description": "Verify success message for adding to wish list."
+            }
+        }
+    },
+    {
+        "task_id": "9", // Can change to another product name
+        "task_description": "Fill out the 'Contact Us' form with Name 'Guest', Email 'guest@example.com', and Enquiry 'Is the iPhone in stock?'.",
+        "task_type": "form",
+        "start_url": "index.php?route=information/contact",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "url_match"
+            ],
+            "url_match": {
+                "url": "last",
+                "match_type": "contains",
+                "match_value": "route=information/contact/success",
+                "description": "Verify redirection to the contact success page."
+            }
+        }
+    },
+    {
+        "task_id": "10", // Can change to another coupon code to match the system
+        "task_description": "Go to the Shopping Cart page and apply the Coupon Code '2222'.",
+        "task_type": "operation",
+        "start_url": "index.php?route=checkout/cart",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('.alert-danger').innerText",
+                "match_type": "contains",
+                "match_value": "Warning: Coupon is either invalid, expired or reached its usage limit!",
+                "description": "Verify warning message for invalid coupon (assuming 2222 is invalid)."
+            }
+        }
+    },
+    {
+        "task_id": "11", // Can change to another product name
+        "task_description": "Compare the product 'iPhone' with another product.",
+        "task_type": "operation",
+        "start_url": "index.php?route=product/product&product_id=40",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('.alert-success').innerText",
+                "match_type": "contains",
+                "match_value": "Success: You have added iPhone to your product comparison!",
+                "description": "Verify success message for adding to compare."
+            }
+        }
+    },
+    {
+        "task_id": "12", // Can change to another product name
+        "task_description": "Perform a Guest Checkout: Add 'iPhone' to cart and proceed to checkout, selecting 'Guest Checkout'.",
+        "task_type": "navigation",
+        "start_url": "index.php?route=product/product&product_id=40",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('#collapse-checkout-option').innerText",
+                "match_type": "contains",
+                "match_value": "Guest Checkout",
+                "description": "Verify that the Guest Checkout option is visible in the checkout accordion."
+            }
+        }
+    },
+    {
+        "task_id": "13",
+        "task_description": "Write a review for 'Canon EOS 5D' with name 'Tester', rating 5, and text 'Great camera, highly recommended for everyone!'.",
+        "task_type": "form",
+        "start_url": "index.php?route=product/product&product_id=30",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('.alert-success').innerText",
+                "match_type": "contains",
+                "match_value": "Thank you for your review.",
+                "description": "Verify the review submission success message."
+            }
+        }
+    },
+    {
+        "task_id": "14",
+        "task_description": "Edit Account Information: Change Last Name to 'Updated' and submit.",
+        "task_type": "form",
+        "start_url": "index.php?route=account/edit",
+        "require_login": true,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('.alert-success').innerText",
+                "match_type": "contains",
+                "match_value": "Success: Your account has been successfully updated.",
+                "description": "Verify success message after editing account details."
+            }
+        }
+    },
+    {
+        "task_id": "15",
+        "task_description": "Change Password: Set new password to 'newpassword456'.",
+        "task_type": "form",
+        "start_url": "index.php?route=account/password",
+        "require_login": true,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('.alert-success').innerText",
+                "match_type": "contains",
+                "match_value": "Success: Your password has been successfully updated.",
+                "description": "Verify success message after changing password."
+            }
+        }
+    },
+    {
+        "task_id": "16",
+        "task_description": "View Order History.",
+        "task_type": "navigation",
+        "start_url": "index.php?route=account/account",
+        "require_login": true,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('#content h1').innerText",
+                "match_type": "contains",
+                "match_value": "Order History",
+                "description": "Verify that the Order History page is displayed."
+            }
+        }
+    },
+    {
+        "task_id": "17", // Can change to another product name
+        "task_description": "Return a product: Navigate to returns and fill details for Order ID '1', Product 'iPhone', Reason 'Dead On Arrival'.",
+        "task_type": "form",
+        "start_url": "index.php?route=account/return/add",
+        "require_login": true,
+        "eval": {
+            "eval_type": [
+                "url_match"
+            ],
+            "url_match": {
+                "url": "last",
+                "match_type": "contains",
+                "match_value": "route=account/return/success",
+                "description": "Verify redirection to the return success page."
+            }
+        }
+    },
+    {
+        "task_id": "18",
+        "task_description": "Logout of the account.",
+        "task_type": "operation",
+        "start_url": "index.php?route=account/account",
+        "require_login": true,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('#content h1').innerText",
+                "match_type": "contains",
+                "match_value": "Account Logout",
+                "description": "Verify that the Account Logout page is displayed."
+            }
+        }
+    },
+    {
+        "task_id": "19",
+        "task_description": "Navigate to the Sitemap page from the footer.",
+        "task_type": "navigation",
+        "start_url": "index.php?route=common/home",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('#content h1').innerText",
+                "match_type": "contains",
+                "match_value": "Sitemap",
+                "description": "Verify that the Sitemap page is displayed."
+            }
+        }
+    },
+    {
+        "task_id": "20",
+        "task_description": "View the 'About Us' information page.",
+        "task_type": "navigation",
+        "start_url": "index.php?route=common/home",
+        "require_login": false,
+        "eval": {
+            "eval_type": [
+                "dom_match"
+            ],
+            "dom_match": {
+                "url": "last",
+                "dom_extractor": "document.querySelector('#content h1').innerText",
+                "match_type": "contains",
+                "match_value": "About Us",
+                "description": "Verify that the About Us page header is visible."
+            }
+        }
+    }
+]
